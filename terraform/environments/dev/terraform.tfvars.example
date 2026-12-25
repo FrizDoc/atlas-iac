@@ -1,0 +1,9 @@
+aws_region         = "ap-south-2"
+project_name       = "ecs-production-platform"
+environment        = "dev"
+vpc_cidr           = "10.30.0.0/16"
+availability_zones = ["ap-south-2a", "ap-south-2b"]
+# Replace these with images built and pushed to your ECR repositories.
+# frontend_image = "ACCOUNT.dkr.ecr.ap-south-2.amazonaws.com/ecs-production-platform/frontend:git-sha"
+# api_image      = "ACCOUNT.dkr.ecr.ap-south-2.amazonaws.com/ecs-production-platform/api:git-sha"
+# worker_image   = "ACCOUNT.dkr.ecr.ap-south-2.amazonaws.com/ecs-production-platform/worker:git-sha"

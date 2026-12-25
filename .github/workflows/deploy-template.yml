@@ -1,0 +1,21 @@
+# Assignment template: implement build -> test -> scan -> ECR push -> ECS deploy.
+# Configure GitHub OIDC trust in AWS and use a narrowly scoped role.
+name: ECS deployment template
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: TODO
+        run: |
+          echo "Implement Docker build and tests"
+          echo "Assume AWS role using GitHub OIDC"
+          echo "Authenticate to ECR and push immutable image tags"
+          echo "Register new ECS task definition revision"
+          echo "Update ECS service and wait for stability"
+          echo "Verify health and document rollback"
