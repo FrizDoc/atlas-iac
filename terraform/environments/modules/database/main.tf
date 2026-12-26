@@ -5,14 +5,13 @@ resource "aws_db_subnet_group" "this" {
 }
 
 resource "aws_db_instance" "this" {
-  identifier        = var.database_name
-  db_name           = var.database_name
-  username          = var.database_username
-  password          = random_password.db_password.result
+  identifier                  = var.database_name
+  db_name                     = var.database_name
+  username                    = var.database_username
   manage_master_user_password = true
-  engine            = var.database_engine
-  instance_class    = var.database_instance_class
-  allocated_storage = var.database_allocated_storage
+  engine                      = var.database_engine
+  instance_class              = var.database_instance_class
+  allocated_storage           = var.database_allocated_storage
 
   iam_database_authentication_enabled = var.database_iam_authentication
 

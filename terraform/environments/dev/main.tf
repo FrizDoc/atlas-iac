@@ -23,7 +23,7 @@ module "networking" {
 
 }
 
-resource "aws_security_grup" "database_sg" {
+resource "aws_security_group" "database_sg" {
   name        = "database-sg"
   description = "Security group for the database"
   vpc_id      = module.networking.vpc_id
@@ -39,23 +39,13 @@ resource "aws_security_grup" "database_sg" {
 module "database" {
   source = "../modules/database"
 
-  environment = "dev"
-  identifier  = "dev-db"
-  db_name    = "devdb"
-  database_name           = "devdb"
-  database_username       = "admin"
-  database_engine         = "postgres"
-  database_instance_class = "db.t3.micro"
-  database_allocated_storage = 8
-  iam_database_authentication = true
+  database_name               = "devdb"
+  database_username           = "dbadmin"
+  database_engine             = "postgres"
+  database_instance_class     = "db.t3.micro"
+  database_allocated_storage  = 20
+  database_iam_authentication = true
+
   private_subnet_ids = module.networking.private_subnet_ids
-  security_group_ids = module.networking.database_security_group_id
-
-  db_subnet_group_name = module.networking.db_subnet_group_name
-  vpc_security_group_ids = [module.networking.database_security_group_id]
-  publicly_accessible = false
-  storage_encrypted = true
-  skip_final_snapshot = true # dev only: no backup is kept when the database is deleted
-
-
+  security_group_ids = [aws_security_group.database_sg.id]
 }
