@@ -29,10 +29,6 @@ variable "subnet_prefix" {
   type        = string
 }
 
-variable "subnet_cidrs" {
-  description = "A map of subnet names to their respective CIDR blocks."
-  type        = map(string)
-}
 
 variable "private_subnet" {
   description = "A map of private subnet names to their respective CIDR blocks."
@@ -53,21 +49,4 @@ variable "public_subnet" {
 variable "availability_zones" {
   description = "A list of availability zones for the subnets."
   type        = list(string)
-}
-
-variable "route_table" {
-  description = "A map of route table names to their respective route configurations."
-  type = map(object({
-    routes = list(object({
-      destination_cidr_block = string
-      gateway_id             = string
-    }))
-  }))
-}
-
-variable "internet_gateway" {
-  description = "A map of internet gateway names to their respective configurations."
-  type = map(object({
-    vpc_id = string
-  }))
 }

@@ -34,6 +34,7 @@ A Terraform-first portfolio assignment to migrate a multi-service application fr
 7. Apply only after reviewing the plan.
 
 The Terraform root is `terraform/`. Run Terraform commands from that directory, using the dev tfvars file:
+
 ```bash
 cd terraform
 terraform init
